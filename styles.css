@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;600&display=swap');
+
+:root {
+    --spacing-100: 0.5rem;
+    --spacing-200: 1rem;
+    --spacing-300: 1.5rem;
+    --spacing-400: 2rem;
+    --spacing-500: 2.5rem;
+
+    --color-white: #ffffff;
+    --color-cyan: #44d3d2;
+    --color-red: #ea5454;
+    --color-blue: #549ef2;
+    --color-orange: #fcae4a;
+    --color-grey-400: #6a7178;
+    --color-grey-500: #4d4f62;
+
+    --font-size-text-preset-1: 2.25rem;
+    --font-size-text-preset-2: 2.25rem;
+    --font-size-text-preset-3: 1.25rem;
+    --font-size-text-preset-4: 0.9375rem;
+    --font-size-text-preset-5: 0.8125rem;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Base ── */
+body {
+    background-color: #fafafa;
+    font-family: 'Poppins', sans-serif;
+    color: var(--color-grey-500);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-500);
+}
+
+/* ══════════════════════════════════════
+   MOBILE  (base — styles coming soon)
+══════════════════════════════════════ */
+
+/* TODO: mobile layout styles — coming next prompt */
+
+/* ── Main layout ── */
+.main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-500);
+}
+
+/* ── Title section ── */
+.title-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-200);
+    width: 100%;
+    text-align: left;
+}
+
+.title {
+    display: flex;
+    flex-direction: column;
+    font-size: 1.5rem; /* 24px — mobile preset */
+    line-height: 1.4;
+    letter-spacing: 0.25px;
+    color: var(--color-grey-500);
+}
+
+.title__light { font-weight: 200; }
+.title__bold  { font-weight: 600; }
+
+.subtitle {
+    font-size: var(--font-size-text-preset-4);
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.1px;
+    color: var(--color-grey-400);
+}
+
+/* ── Card wrapper — single column stack ── */
+.card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-400);
+    width: 100%;
+}
+
+/* ── Card ── */
+.card {
+    background-color: var(--color-white);
+    border-radius: var(--spacing-100);
+    box-shadow: 0px 15px 30px -11px rgba(131, 166, 210, 0.5);
+    padding: var(--spacing-400);
+    width: 100%;
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Coloured top border */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+}
+
+.card--cyan::before   { background-color: var(--color-cyan); }
+.card--red::before    { background-color: var(--color-red); }
+.card--orange::before { background-color: var(--color-orange); }
+.card--blue::before   { background-color: var(--color-blue); }
+
+/* ── Card internals ── */
+.card__text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card__title {
+    font-size: var(--font-size-text-preset-3);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-grey-500);
+}
+
+.card__desc {
+    font-size: var(--font-size-text-preset-5);
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0.09px;
+    color: var(--color-grey-400);
+}
+
+.card__icon {
+    width: 64px;
+    height: 64px;
+    align-self: flex-end;
+}
+
+
+/* ══════════════════════════════════════
+   TABLET  (≥ 600px)
+   Layout: Team Builder on top (centered),
+           Supervisor | Karma side-by-side,
+           Calculator on bottom (centered)
+══════════════════════════════════════ */
+@media (min-width: 600px) {
+
+    /* ── Main layout ── */
+    .main {
+        max-width: 760px;
+        gap: 4rem;
+    }
+
+    /* ── Title section ── */
+    .title-wrapper {
+        align-items: center;
+        max-width: 540px;
+        text-align: center;
+    }
+
+    /* Larger title font on tablet+ */
+    .title {
+        align-items: center;
+        font-size: var(--font-size-text-preset-1); /* 36px */
+    }
+
+    /* ── Card wrapper — tablet grid ── */
+    /*
+     Grid areas:
+       Row 1: [  .  ] [team] [  .  ]   → team spans cols 1-2, centered
+       Row 2: [sup]   [karma]           → side by side
+       Row 3: [  .  ] [calc] [  .  ]   → calc spans cols 1-2, centered
+    */
+    .card-wrapper {
+        display: grid;
+        grid-template-columns: 350px 350px;
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+            "team  team"
+            "sup   karma"
+            "calc  calc";
+        gap: var(--spacing-400);
+    }
+
+    .card--supervisor   { grid-area: sup; }
+    .card--team-builder { grid-area: team;  justify-self: center; }
+    .card--karma        { grid-area: karma; }
+    .card--calculator   { grid-area: calc;  justify-self: center; }
+
+    .card { width: 350px; }
+}
+
+
+/* ══════════════════════════════════════
+   DESKTOP  (≥ 1100px)
+   Layout: Supervisor | Team Builder + Karma | Calculator
+           (3-column, side cards vertically centered)
+══════════════════════════════════════ */
+@media (min-width: 1100px) {
+
+    .main {
+        max-width: 1200px;
+    }
+
+    /*
+     Grid areas:
+       Row 1: [sup] [team] [calc]
+       Row 2: [sup] [karma][calc]
+       → sup and calc span both rows (vertically centered)
+    */
+    .card-wrapper {
+        grid-template-columns: 350px 350px 350px;
+        grid-template-rows: 250px 250px;
+        grid-template-areas:
+            "sup  team  calc"
+            "sup  karma calc";
+        align-items: center;
+    }
+
+    .card--supervisor   { grid-area: sup;   align-self: center; justify-self: unset; }
+    .card--team-builder { grid-area: team;  justify-self: unset; }
+    .card--karma        { grid-area: karma; }
+    .card--calculator   { grid-area: calc;  align-self: center; justify-self: unset; }
+}
+
